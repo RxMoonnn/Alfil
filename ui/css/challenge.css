@@ -1,0 +1,30 @@
+/* Retos en la revisión */
+#paneChallenge .sub-head { justify-content:space-between; }
+#paneChallenge .pp { gap:16px; }
+#paneChallenge .ch-field { display:grid; gap:8px; min-width:0; font-size:14px; font-weight:600; }
+#paneChallenge .ch-selector { display:flex; width:100%; }
+#paneChallenge .ch-selector button { min-width:0; padding:4px; height:auto; min-height:36px; flex:1; white-space:normal; }
+#paneChallenge .ch-selector button.on { background:var(--accent-soft);color:var(--accent); }
+#paneChallenge .ch-hero { display:grid; gap:12px; padding:18px; background:linear-gradient(135deg,var(--accent-soft),transparent),var(--raised); border:1px solid var(--line-2); border-radius:var(--r-l); }
+#paneChallenge .ch-hero small { display:flex; align-items:center; gap:8px; text-transform:uppercase; color:var(--accent); font-weight:700; letter-spacing:1px; }
+#paneChallenge .ch-hero p,#paneChallenge .ch-muted { margin:0; color:var(--ink-2); line-height:1.55; font-size:14px; }
+#paneChallenge .ch-muted { font-size:13px; }
+#paneChallenge .ch-progress { display:grid; gap:8px; }
+#paneChallenge .ch-progress>div,#paneChallenge .ch-result { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+#paneChallenge .ch-progress span { color:var(--accent); font-weight:700; }
+#paneChallenge progress { display:block; height:5px; width:100%; border:0; border-radius:6px; overflow:hidden; }
+#paneChallenge progress::-webkit-progress-bar { background:var(--raised-2); }
+#paneChallenge progress::-webkit-progress-value { background:var(--accent); }
+#chTime { font:600 clamp(42px,5vw,68px)/1 var(--mono); letter-spacing:-.055em; font-variant-numeric:tabular-nums; }
+#chTime.low { color:var(--c-miss); }
+#paneChallenge .ch-result { border-top:1px solid var(--line-2); padding-top:10px; font-size:14px; flex-wrap:wrap; }
+#paneChallenge .ch-result span { color:var(--ink-2); }
+#paneChallenge .ch-result b { display:inline-flex; align-items:center; gap:6px; }
+#paneChallenge .ch-result .ic { width:20px; height:20px; }
+#paneChallenge .ch-actions { display:flex; flex-wrap:wrap; gap:8px; }
+#paneChallenge .ch-actions button { flex:1 1 auto; }
+@media(max-width:640px){
+  #paneChallenge .pp { gap:12px;padding:14px; }
+  #paneChallenge .ch-hero { gap:10px;padding:14px; }
+}
+

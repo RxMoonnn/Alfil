@@ -1,0 +1,7 @@
+
+.cal-dialog{width:min(560px,94vw)}
+.cal-dialog label{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.cal-dialog label input[type=checkbox]{accent-color:var(--accent)}
+.cal-dialog label input[type=number]{width:110px}
+.cal-dialog summary{cursor:pointer;margin:18px 0;color:var(--accent)}
+.cal-dialog h3{margin:20px 0}

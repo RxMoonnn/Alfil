@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101725">
+<title>Alfil</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/pieces.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/reviewtools.css">
+<link rel="stylesheet" href="css/collection.css">
+<link rel="stylesheet" href="css/calibration.css">
+<link rel="stylesheet" href="css/challenge.css">
+</head>
+<body>
+<div id="app" class="app" data-view="home" data-layout="home">
+  <nav class="rail" aria-label="Secciones">
+    <button class="brand" id="brand" type="button" aria-label="Inicio"><img class="alfil-logo" src="icon.svg" alt=""><b>Alfil</b></button>
+    <div class="rail-items" id="tabs">
+      <button data-nav="home" type="button"><i data-icon="home"></i><span>Inicio</span></button>
+      <button data-nav="review" type="button"><i data-icon="review"></i><span>Partidas</span></button>
+      <button data-nav="play" type="button"><i data-icon="play"></i><span>Jugar</span></button>
+      <button data-nav="train" type="button"><i data-icon="train"></i><span>Entrenar</span></button>
+      <button data-nav="stats" type="button"><i data-icon="progress"></i><span>Progreso</span></button>
+    </div>
+    <div class="auto-pill" id="autoPill" hidden></div>
+    <button class="rail-live" id="liveDot" type="button" title="En vivo"><i></i><span>En vivo</span></button>
+    <button type="button" class="me-av" id="meAv" title="Mi perfil" aria-label="Mi perfil"></button>
+    <button class="rail-settings" id="openSettings" type="button" aria-label="Ajustes"><i data-icon="settings"></i><span>Ajustes</span></button>
+    <button class="rail-version" id="railVersion" type="button" title="Versión y actualizaciones" data-version></button>
+  </nav>
+
+  <main class="main">
+  <section class="view view-profile" aria-label="Mi perfil"><div class="page narrow" id="profileBody"></div></section>
+  <!-- ============ INICIO ============ -->
+  <section class="view view-home" id="viewHome"><div class="page" id="homeBody"></div></section>
+
+  <!-- ============ REVISAR: elegir partida ============ -->
+  <section class="view view-find" id="viewFind">
+    <div class="page narrow">
+      <header class="foyer"><div><small>Archivo de juego</small><h1>Partidas</h1></div>
+      <div class="shelf-links"><button id="openLibrary" type="button" class="chip"><i data-icon="book"></i> Biblioteca</button><button id="openGallery" type="button" class="chip"><i data-icon="sparkle"></i> Mis brillantes</button></div>
+      </header>
+      <div class="archive-tabs"><button id="onlineTab" aria-pressed="true">En línea</button><button id="historyTab" aria-pressed="false">Analizadas <span id="historyTotal"></span></button><button id="importTab" aria-pressed="false">Importar PGN</button></div>
+      <section id="onlineArea" class="studio-card studio-feature"><small>Buscar en una plataforma</small>
+      <form class="search card"  id="searchForm" autocomplete="off">
+        <div class="seg" id="srcSeg" role="group" aria-label="Plataforma">
+          <button type="button" data-src="chesscom" class="on">Chess.com</button>
+          <button type="button" data-src="lichess">Lichess</button>
+        </div>
+        <div class="search-field"><i data-icon="search"></i><input id="user" required maxlength="120" placeholder="Usuario o perfil" spellcheck="false" aria-label="Usuario"></div>
+        <button class="btn primary" type="submit">Buscar partidas</button>
+      </form>
+      <div id="onlineEmpty"><h2>Encuentra tus partidas</h2><p>Selecciona Chess.com o Lichess y escribe tu usuario para cargar tus partidas. Si tienes un archivo, abre la pestaña Importar PGN.</p></div>
+      </section>
+      <section id="importArea" class="studio-card studio-feature" hidden><small>Desde tu equipo</small>
+      <h2>Analiza una partida</h2><p>Abre un archivo, pega el texto de la partida o prueba el ejemplo.</p>
+      <div class="quick-row">
+        <button class="quick" id="togglePgn" type="button"><i data-icon="paste"></i><span>Pegar PGN</span></button>
+        <button type="button" class="quick" id="openPgn"><i data-icon="file"></i><span>Abrir archivo .pgn</span></button><input type="file" id="pgnFile" accept=".pgn,text/plain" hidden>
+        <button class="quick" id="sampleBtn" type="button"><i data-icon="sparkle"></i><span>Partida de ejemplo</span></button>
+      </div>
+      <div class="pgn-box card" id="pgnBox" hidden>
+        <textarea aria-label="Partida en formato PGN" id="pgnInput" placeholder="Pega aquí el PGN de la partida (o pulsa Ctrl+V en cualquier pantalla)"></textarea>
+        <div class="row"><button class="btn primary" id="pgnGo" type="button">Analizar</button><span class="err" id="pgnErr"></span></div>
+      </div>
+      </section>
+      <section id="onlineResults">
+      <p class="note" id="gamesNote"  role="status" hidden></p>
+      <div class="list-head" id="gamesHead" hidden><h2 id="gamesTitle">Partidas</h2><button class="btn small ghost" id="moreGames" type="button" hidden>Mes anterior</button></div>
+      <input type="search" id="filterGames" hidden placeholder="Filtrar por rival, ID o enlace de partida" aria-label="Filtrar partidas cargadas"><div class="archive-filters" id="archiveFilters" hidden><select id="reviewFilter" aria-label="Estado"><option value="">Todas</option><option value="yes">Analizadas</option><option value="no">Pendientes</option></select><select id="resultFilter" aria-label="Resultado"><option value="">Resultados</option><option value="win">Victorias</option><option value="draw">Tablas</option><option value="loss">Derrotas</option></select><select id="paceFilter" aria-label="Ritmo"><option value="">Ritmos</option></select><span id="matches"></span></div><div id="matchSummary" hidden></div><div id="gameList"></div>
+      </section>
+      <section id="historyArea" hidden><div class="studio-card studio-feature"><small>Guardadas en este equipo</small><input class="search-in" id="historyQuery" placeholder="Buscar jugador, apertura o fecha" aria-label="Buscar análisis"></div><p id="historyEmpty" hidden></p>
+      <div class="list-head" id="histHead" hidden><h2>Ya analizadas</h2><button class="btn small ghost" id="clearHist" type="button">Borrar todo el historial</button></div>
+      <div class="game-list" id="histList"></div></section>
+    </div>
+  </section>
+
+<!-- ============ ESTADÍSTICAS ============ -->
+  <section class="view view-stats" id="viewStats"><div class="stats" id="statsBody"></div></section>
+
+  <!-- ============ TABLERO (revisión, resumen, jugar, aperturas, entrenar) ============ -->
+  <section class="view view-board" id="viewBoard">
+    <div class="stage">
+      <div class="player top" id="pTop"></div>
+      <div class="board-row">
+        <div class="evalbar" id="evalbar" aria-hidden="true"><div class="fill" id="evalFill"></div><span class="num" id="evalNum"></span></div>
+        <div class="board-box"><div id="board"></div>
+          <div class="analysing" id="analysing" hidden>
+            <svg viewBox="0 0 44 44" class="ring"><circle cx="22" cy="22" r="19"/><circle cx="22" cy="22" r="19" class="ring-val" id="ringVal"/></svg>
+            <b id="progPct">0%</b><span id="progText">Preparando motor…</span>
+            <button class="btn ghost small" id="cancelBtn" type="button">Cancelar</button>
+          </div>
+        </div>
+      </div>
+      <div class="player bottom" id="pBot"></div>
+    </div>
+
+    <aside class="panel">
+      <div class="panel-head" id="panelHead">
+        <button class="back" id="backList" type="button"><i data-icon="prev"></i><span>Partidas</span></button>
+        <div class="ptabs" role="group" aria-label="Vista de la partida"><button type="button" data-pv="summary">Resumen</button><button type="button" data-pv="review">Jugadas</button></div>
+      </div>
+      <div class="tool-strip" id="toolStrip" hidden>
+        <button id="variationTree" type="button">Variantes<span id="treeCount"></span></button>
+        <button id="compareMoves" type="button">Comparar</button>
+        <button id="seeThreat" type="button">Amenazas</button>
+        <button id="moreStudy" type="button">Más <i data-icon="chevronDown"></i></button>
+      </div>
+      <section class="pane scroll" id="paneLab" aria-label="Estudio" hidden></section>
+      <div class="pane" id="paneReview">
+        <div class="coach" id="coach"></div>
+        <div class="graph-wrap"><svg id="graph" preserveAspectRatio="none"></svg></div>
+        <div class="km">
+          <button class="btn small ghost" id="kmPrev" type="button">‹ Momento clave</button>
+          <span class="hint" id="variationHint"></span>
+          <button class="btn small ghost" id="kmNext" type="button">Momento clave ›</button>
+        </div>
+        <div class="moves" id="moves"></div>
+      </div>
+      <div class="pane scroll" id="paneSummary" hidden></div>
+      <div class="pane scroll" id="panePlay" hidden></div>
+      <div class="pane scroll" id="paneOpen" hidden></div>
+      <div class="pane scroll" id="paneChallenge" hidden></div>
+      <div class="pane scroll" id="paneTrain" hidden></div>
+      <div class="controls" id="controls">
+        <button class="ctl" id="navFirst" type="button" aria-label="Inicio"><i data-icon="first"></i></button>
+        <button class="ctl" id="navPrev" type="button" aria-label="Anterior"><i data-icon="prev"></i></button>
+        <button class="ctl main" id="navPlay" type="button" aria-label="Reproducir"><i data-icon="playFill"></i></button>
+        <button class="ctl" id="navNext" type="button" aria-label="Siguiente"><i data-icon="next"></i></button>
+        <button class="ctl" id="navLast" type="button" aria-label="Final"><i data-icon="last"></i></button>
+        <button class="ctl" id="navFlip" type="button" aria-label="Girar tablero" title="Girar tablero (F)"><i data-icon="flip"></i></button>
+      </div>
+    </aside>
+  </section>
+  </main>
+</div>
+
+<!-- ============ AJUSTES ============ -->
+<dialog class="sheet" id="liveCenter" aria-label="En vivo"></dialog>
+<dialog id="settings" class="sheet">
+  <form method="dialog">
+    <header><div><small class="eyebrow">Preferencias de Alfil</small><h2>Ajustes</h2></div><button class="icon-btn" value="close" aria-label="Cerrar"><i data-icon="close"></i></button></header>
+    <nav class="archive-tabs" id="prefsNav" aria-label="Categorías de ajustes">
+<button type="button" data-pref="design" aria-pressed="true">Apariencia</button>
+<button type="button" data-pref="engine" aria-pressed="false">Análisis</button>
+<button type="button" data-pref="alerts" aria-pressed="false">Automatización</button>
+<button type="button" data-pref="keys" aria-pressed="false">Atajos</button>
+<button type="button" data-pref="about" aria-pressed="false">Versión y datos</button></nav>
+    <p class="hint left" id="profileHint" hidden></p><div id="setProfile" hidden></div>
+<section data-prefs="design">    <div class="field"><span class="lbl">Diseño de Alfil</span>
+      <div class="seg wide" id="setSkin"><button type="button" data-v="club">Club</button><button type="button" data-v="atlas">Atlas</button><button type="button" data-v="cobre">Cobre</button></div>
+    </div>
+    <div class="field"><span class="lbl">Tablero</span><div class="swatches" id="setBoard"></div></div>
+    <div class="field"><span class="lbl">Piezas</span><div class="swatches" id="setPieces"></div></div>
+    <div class="field"><span class="lbl">Animaciones</span>
+      <div class="seg wide" id="setSpeed"><button type="button" data-v="0">Ninguna</button><button type="button" data-v="160">Rápidas</button><button type="button" data-v="260">Normales</button><button type="button" data-v="420">Suaves</button></div>
+    </div>
+    <div class="field"><span class="lbl">Volumen de los sonidos</span><div class="range-row"><input type="range" id="setVolume" min="0" max="100" step="5"><b id="setVolumeVal"></b></div></div>
+</section>
+<section data-prefs="engine" hidden><p class="hint left">Una profundidad mayor da más tiempo al motor para explorar cada posición.</p>    <div class="field"><span class="lbl">ELO para la clasificación</span>
+      <div class="seg wide" id="setEloMode"><button type="button" data-v="game">El de la partida</button><button type="button" data-v="manual">Fijo</button></div>
+      <div class="range-row" id="eloManualRow"><input type="range" id="setElo" min="400" max="2800" step="50"><b id="setEloVal"></b></div>
+    </div>
+    <div class="field"><span class="lbl">Profundidad del análisis</span>
+      <div class="seg wide" id="setDepth"><button type="button" data-v="12">Rápida · 12</button><button type="button" data-v="18">Normal · 18</button><button type="button" data-v="20">Profunda · 20</button></div>
+    </div>
+    <label class="check"><input type="checkbox" id="setDouble"> Comprobar las jugadas clave antes de mostrar el resultado</label>
+    <button type="button" id="setCalibration" class="chip">Calibrar con mis revisiones de Chess.com</button>
+    <label class="check"><input type="checkbox" id="setContinuation"> Mostrar la continuación calculada en la revisión</label>
+    <label class="check"><input type="checkbox" id="setArrow"> Flecha de la mejor jugada</label>
+</section>
+<section data-prefs="alerts" hidden><h3>Partidas terminadas</h3><p class="hint left">Alfil consulta la cuenta de Partidas cada 90 segundos mientras la aplicación está abierta y los avisos están activos.</p>    <label class="check"><input type="checkbox" id="setLive"> En vivo: avisarme cuando termine una partida</label>
+    <label class="check"><input type="checkbox" id="setAuto"> Analizar automáticamente las partidas de hoy al abrir la app</label>
+</section>
+<section data-prefs="keys" hidden>    <div class="field"><span class="lbl">Atajos</span>
+      <dl class="keys">
+        <dt>Clic derecho + arrastrar</dt><dd>Dibujar una flecha (Mayús roja, Alt azul, Ctrl verde)</dd>
+        <dt>Clic derecho</dt><dd>Marcar una casilla · clic izquierdo borra las marcas</dd>
+        <dt>← → · rueda del ratón</dt><dd>Jugada anterior / siguiente</dd>
+        <dt>↑ ↓</dt><dd>Momento clave anterior / siguiente</dd>
+        <dt>Espacio · F</dt><dd>Reproducir · girar el tablero</dd>
+        <dt>Ctrl+V</dt><dd>Analizar un PGN pegado</dd>
+      </dl>
+    </div>
+    <p class="credits">Stockfish 19 lite (GPLv3) · clasificador basado en WintrChess (GPLv3) · aperturas lichess-org/chess-openings · piezas de Lichess. Sin relación con Chess.com.</p>
+</section>
+<section data-prefs="about" hidden>
+    <div class="field"><span class="lbl">Versión instalada</span><b class="ver-now">Alfil <span data-version></span></b>
+      <p class="hint left" id="updMsg" role="status"></p>
+      <div class="upd-actions"><button type="button" class="btn" id="updCheck">Buscar actualizaciones</button><button type="button" class="btn primary" id="updInstall" hidden></button><button type="button" class="link" id="updPage">Ver versiones en GitHub</button></div>
+      <pre class="upd-notes" id="updNotes" hidden></pre>
+    </div>
+    <label class="check"><input type="checkbox" id="setUpdates"> Buscar actualizaciones una vez al día</label>
+    <div class="field"><span class="lbl">Copia de seguridad</span>
+      <p class="hint left">Guarda en un archivo tu historial, tus ajustes y tu progreso. Puedes restaurarlo en otro equipo.</p>
+      <div class="upd-actions"><button type="button" class="btn" id="bakSave">Guardar copia</button><button type="button" class="btn" id="bakLoad">Restaurar copia</button><button type="button" class="btn primary" id="bakConfirm" hidden>Sustituir y reiniciar</button><input type="file" id="bakFile" accept=".json,application/json" aria-label="Archivo de copia" hidden></div>
+      <p class="hint left" id="bakMsg" role="status"></p>
+    </div>
+</section><footer>Los cambios se guardan al instante.</footer>
+  </form>
+</dialog>
+
+<div class="live-pop" id="livePop" role="region" aria-label="Partida terminada" aria-live="polite" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/icons.js"></script>
+<script src="js/chess.js"></script>
+<script src="js/book.js"></script>
+<script src="js/data.js"></script>
+<script src="js/classify.js"></script>
+<script src="js/reviewmodel.js"></script>
+<script src="js/complicado.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/board.js"></script>
+<script src="js/app.js"></script>
+<script src="js/tactics.js"></script>
+<script src="js/play.js"></script>
+<script src="js/openings.js"></script>
+<script src="js/train.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/home.js"></script>
+<script src="js/reviewtools.js"></script>
+<script src="js/collection.js"></script>
+<script src="js/calibration.js"></script>
+<script src="js/official.js"></script>
+<script src="js/challenge.js"></script>
+<script src="js/update.js"></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !window.__TAURI__) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

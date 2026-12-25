@@ -1,0 +1,65 @@
+name: Alfil
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tests.cjs
+      - run: node test_reviewmodel.cjs
+      - run: node test_narration.cjs
+      - run: python build_single.py Alfil.html
+      - run: python -m pip install playwright pillow
+      - run: python test_modes.py
+      - run: python test_premove.py
+      - run: python test_complete.py
+      - run: python test_studio.py
+      - run: python test_daily.py
+      - run: python test_tools.py
+      - run: python test_recent.py
+      - run: python test_mate.py
+      - run: python test_stable.py
+      - run: python test_update.py
+      - run: python smoke.py
+      - run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+      - run: cargo build --locked --release --manifest-path src-tauri/Cargo.toml
+      - name: Preparar la descarga
+        shell: pwsh
+        run: |
+          $v = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$v") { throw "La etiqueta no coincide con la versión $v" }
+          New-Item -ItemType Directory dist, dist/zip | Out-Null
+          Copy-Item src-tauri/target/release/revisor.exe dist/Alfil.exe
+          Copy-Item dist/Alfil.exe, LICENSE, THIRD_PARTY.md, RUST-NOTICES.txt, licenses dist/zip -Recurse
+          Compress-Archive dist/zip/* "dist/Alfil-$v-Windows.zip"
+          Remove-Item dist/zip -Recurse
+          git archive --format=zip --prefix=Alfil/ -o "dist/Alfil-$v-fuentes.zip" HEAD
+          if ($LASTEXITCODE) { throw 'No se pudo empaquetar el código' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Alfil
+          path: dist/
+          if-no-files-found: error
+  release:
+    if: github.ref_type == 'tag'
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Alfil
+          path: dist
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "Alfil ${GITHUB_REF_NAME#v}" --notes-file NOVEDADES.md
+        env:
+          GH_TOKEN: ${{ github.token }}

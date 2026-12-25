@@ -1,0 +1,20 @@
+
+.shelf-links,.tool-strip,.summary-study{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.shelf-links{margin:0 0 16px}
+.tool-strip{padding:7px 8px;border-bottom:1px solid var(--line);flex-shrink:0}
+.tool-strip button{flex:1;border:0;background:transparent;color:var(--ink-2);font:600 12px var(--font);padding:9px 2px;border-radius:8px;white-space:nowrap}
+.tool-strip .i{width:12px;height:12px;vertical-align:middle}
+.tool-strip button:hover,.tool-strip button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+.summary-study{justify-content:center;margin-block:6px 12px}
+#verifyNote{text-align:center;font-size:12px;color:var(--ink-2);margin-block:8px}
+#paneLab{padding:16px}
+#paneLab header{display:flex;align-items:center;justify-content:space-between;font:22px var(--serif)}
+#labBody p{color:var(--ink-2);line-height:1.55;font-size:14px;margin:12px 0}
+#labBody article{padding:16px;background:var(--raised);border:1px solid var(--line);border-radius:14px;margin:12px 0;line-height:1.5}
+#labBody label{display:block;margin:14px 0;color:var(--ink-2)}
+#labBody select{margin-top:6px;width:100%}
+#labBody .twig{border-left:1px solid var(--line-2);padding:4px 0 4px 12px}
+#labBody .twig .twig{margin-top:6px}
+.study-options{display:grid;gap:10px;margin-top:12px}
+.study-options button{justify-content:flex-start;padding:14px}
+#paneReview .coach{max-height:55%;overflow:auto}

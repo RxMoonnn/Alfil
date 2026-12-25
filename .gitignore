@@ -1,0 +1,28 @@
+# Compilación
+/src-tauri/target/
+/src-tauri/gen/schemas/
+*.o
+# Generado por build_single.py
+/revisor.html
+# Varios
+node_modules/
+.DS_Store
+Thumbs.db
+
+/Alfil.html
+/mobile.png
+/club.png
+/atlas.png
+/cobre.png
+/review.png
+/Alfil.exe
+/Alfil-*.exe
+
+private/
+*.pgn
+.env*
+__pycache__/
+
+.cargo-ok
+.cargo_vcs_info.json
+/src-tauri/vendor/
