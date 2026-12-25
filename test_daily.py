@@ -18,7 +18,9 @@ with sync_playwright() as pw:
  p.route("https://images.example/**",lambda r:r.fulfill(path="ui/icon-192.png",content_type="image/png"))
  p.add_init_script("""window.__TAURI__={core:{invoke:async(cmd,{url})=>JSON.stringify(url.endsWith('/archives')?{archives:[%s]}:url.includes('/games/')?{games:%s}:{avatar:'https://images.example/avatar.png'})}};"""%(json.dumps(url),json.dumps(games+[games[-1]])))
  p.add_init_script("""localStorage.setItem('alfil.settings',JSON.stringify({user:'tester',live:false,depth:8,autoToday:false}))""")
- p.goto(Path('Alfil.html').resolve().as_uri())
+ # Desde file:// Chromium pierde a veces localStorage al recargar. La app usa un origen http, igual que aquí.
+ p.route('http://alfil.localhost/',lambda r:r.fulfill(path='Alfil.html',content_type='text/html; charset=utf-8'))
+ p.goto('http://alfil.localhost/')
  E=p.evaluate
  try:
   p.wait_for_function('RV.getHist().length===7')

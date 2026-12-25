@@ -8,10 +8,11 @@ assert json.loads(Path('src-tauri/tauri.conf.json').read_text('utf8'))['version'
 MOCK="""window.calls=[];window.reply={current:'0',latest:'9.0.0',newer:true,installable:true,size:5900000,notes:'<b>Novedades</b>'};
 window.__TAURI__={core:{invoke:async c=>{calls.push(c);if(c==='check_update'){if(typeof reply==='string')throw reply;return reply}if(c==='install_update')throw 'La descarga no coincide';if(c==='fetch_text')throw '404';}}}"""
 with sync_playwright() as pw:
- b=pw.chromium.launch(channel='msedge');url=Path('Alfil.html').resolve().as_uri();errors=[]
+ b=pw.chromium.launch(channel='msedge');url='http://alfil.localhost/';errors=[]
  def page(mock=None):
   p=b.new_context().new_page();p.set_default_timeout(8000);p.on('pageerror',lambda e:errors.append(str(e)))
-  p.route('https://**',lambda r:r.abort())
+  # Desde file:// Chromium pierde a veces localStorage al recargar. La app usa un origen http, igual que aquí.
+  p.route('https://**',lambda r:r.abort());p.route(url,lambda r:r.fulfill(path='Alfil.html',content_type='text/html; charset=utf-8'))
   if mock:p.add_init_script(mock)
   p.goto(url);return p
  p=page()
