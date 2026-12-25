@@ -60,6 +60,12 @@ jobs:
         with:
           name: Alfil
           path: dist
-      - run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "Alfil ${GITHUB_REF_NAME#v}" --notes-file NOVEDADES.md
+      # La versión puede existir ya si se publicó desde la web de GitHub.
+      - run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "Alfil ${GITHUB_REF_NAME#v}" --notes-file NOVEDADES.md
+          fi
         env:
           GH_TOKEN: ${{ github.token }}

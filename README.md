@@ -141,4 +141,4 @@ La muestra personal solo incluye seis partidas de jugadores alrededor de 600–7
 
 1. Cambia el número en src-tauri/Cargo.toml, src-tauri/Cargo.lock, src-tauri/tauri.conf.json y ui/js/update.js. `python test_update.py` comprueba que coinciden, salvo Cargo.lock.
 2. Escribe los cambios en NOVEDADES.md y haz el commit en main.
-3. Sube una etiqueta con el mismo número, por ejemplo `git tag v1.8.0` y `git push origin v1.8.0`. GitHub ejecuta las pruebas, compila y publica Alfil.exe, el ZIP de Windows y el de fuentes.
+3. En GitHub, abre **Releases → Draft a new release**, crea una etiqueta con el mismo número, por ejemplo v1.8.0, pega las novedades y publica. También sirve subir la etiqueta con git. GitHub ejecuta las pruebas, compila y añade a esa versión Alfil.exe, el ZIP de Windows y el de fuentes. Tarda unos 15 minutos.
