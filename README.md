@@ -50,7 +50,7 @@ Necesitas Windows de 64 bits y [WebView2](https://developer.microsoft.com/micros
 No siempre. Alfil usa su propio clasificador y otro motor, así que habrá diferencias en etiquetas y precisión. Puedes ver [cómo clasifica y qué miden sus pruebas](docs/CLASIFICACION.md).
 
 **¿Cambia una partida que ya revisé?**
-No. Conserva sus etiquetas y su precisión hasta que pulses **Volver a analizar**.
+No. Conserva sus etiquetas y su precisión hasta que pulses **Reanalizar**.
 
 **¿Se envían mis datos a algún sitio?**
 El análisis se hace en tu PC, y tu historial y tu progreso se guardan ahí. Alfil se conecta a Chess.com y Lichess para buscar partidas y perfiles, y a GitHub para buscar versiones nuevas. No tiene servidor propio.

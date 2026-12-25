@@ -10,7 +10,7 @@ Usa **Jugar desde antes de esta jugada** para intentar otro plan frente a Stockf
 
 ## Partidas ya revisadas
 
-Al terminar una revisión, Alfil guarda sus etiquetas, precisión y puntuación estimada. Una versión nueva o un cambio de ajustes no las modifica: solo cambian con **Volver a analizar**. Las etiquetas importadas y la calibración, si las activas, se siguen aplicando encima. Las partidas de versiones anteriores conservan su precisión, y sus etiquetas quedan fijadas la primera vez que se abren.
+Al terminar una revisión, Alfil guarda sus etiquetas, precisión y puntuación estimada. Una versión nueva o un cambio de ajustes no las modifica: solo cambian con **Reanalizar**. Las etiquetas importadas y la calibración, si las activas, se siguen aplicando encima. Las partidas de versiones anteriores conservan su precisión, y sus etiquetas quedan fijadas la primera vez que se abren.
 
 ## Explicación de las brillantes
 
